@@ -1,0 +1,11 @@
+<header class="header-container">
+<div [ngClass]="flgStyle === 'S' ? 'div-title-on' : 'div-title-off'">
+    <a class="style-div-logo">
+        <img (click)="onGoToUrl(0)" src="/assets/images/logo-header.png" alt="Image" height="40" class="mr-0 lg:mr-6 img-rsp">           
+    </a>
+    <div class="separator-img"></div>
+    <span class="style-text span-title"></span> 
+    <div class="div-widget-search" id="divSearch"></div>
+</div>
+</header>
+

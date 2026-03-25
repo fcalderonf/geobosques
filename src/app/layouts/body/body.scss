@@ -1,0 +1,87 @@
+@import "https://js.arcgis.com/5.0/esri/themes/light/main.css";
+
+.layout {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative; // Importante para que el botón se guíe por este contenedor
+  transition: grid-template-columns 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  &.collapsed {
+    grid-template-columns: 0px 1fr; // Se cierra el sidebar
+  }
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;   /* Altura total del .layout */
+  width: 380px;   /* O el ancho que prefieras */
+  flex-shrink: 0; /* Que no se aplaste si el mapa crece */    
+  background: #ffffff; // Un tono oscuro profesional
+  position: relative;
+  border-right: 1px solid rgba(0,0,0,0.1);
+  &.collapsed {
+    width:0;
+  }
+}
+.sidebar-content{
+  flex: 1;           /* Toma todo el alto disponible debajo del botón */
+  overflow-y: auto;  /* AQUÍ APARECE EL SCROLL */
+  overflow-x: hidden;
+  min-height: 0;     /* Refuerza que pueda encogerse */
+}
+
+.toggle-btn {
+  position: absolute;
+  right: -30px; // Sobresale justo a la mitad
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  
+  width: 32px;
+  height: 75px;
+  background: #ffffff;
+  border: 1px solid #dcdde1;
+  border-radius: 8px; // Bordes ligeramente redondeados para look moderno
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(249, 248, 248, 0.1);
+  padding: 0;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f8f9fa;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    color: #2c3e50;
+    transition: transform 0.4s ease;
+    
+    &.rotate {
+      transform: rotate(180deg); // La flecha apunta al otro lado
+    }
+  }
+}
+
+.content {
+  flex: 1;           /* Toma todo el alto disponible debajo del botón */
+  overflow-y: auto;  /* AQUÍ APARECE EL SCROLL */
+  overflow-x: hidden;
+  padding: 0; // Eliminamos el padding para que el mapa llegue a los bordes
+  position: relative;
+}
+
+/* Mapa */
+#viewDiv {
+  padding: 0;
+  margin: 0;
+  height: 100%; // Toma todo el alto disponible (fr del grid)
+  width: 100%;  // Toma todo el ancho disponible
+}

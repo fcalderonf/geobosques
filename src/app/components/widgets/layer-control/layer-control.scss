@@ -1,0 +1,303 @@
+$green-main: #6ab04c;
+$yellow-main: #f9ca24;
+$red-main: #eb4d4b;
+$text-dark: #2d3436;
+
+.layer-panel {
+  display: flex;
+  flex-direction: column;
+  color: $text-dark;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.panel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #eee;
+  
+  .tab-item {
+    background: none;
+    border: none;
+    padding: 10px 5px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 15px;
+    color: #636e72;
+    transition: 0.3s;
+
+    &.active {
+      color: $green-main;
+      border-bottom: 2px solid $green-main;
+    }
+    
+    small { font-weight: 700; line-height: 1; }
+  }
+}
+
+.panel-content {
+  padding: 15px;
+
+  .section-title {
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    
+    .dot { width: 8px; height: 8px; background: $green-main; border-radius: 2px; }
+    .btn-stats { margin-left: auto; background: #d35400; border: none; border-radius: 4px; color: white; padding: 2px 5px; cursor: pointer; }
+  }
+}
+.arcgis-sidebar{ 
+    left: -20px;
+    position: relative;
+}
+
+.layer-list {
+  list-style: none;
+  padding: 0;
+  padding-left: 18px;
+  
+  .layer-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+}
+
+/* Estilo de los Toggles (Interruptores) */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 20px;
+
+  input { opacity: 0; width: 0; height: 0; }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 4px;
+
+    &:before {
+      position: absolute;
+      content: "";
+      height: 16px; width: 18px;
+      left: 2px; bottom: 2px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 2px;
+    }
+    
+    &.green:checked + .slider { background-color: $green-main; }
+    &.yellow:checked + .slider { background-color: $yellow-main; }
+    &.red:checked + .slider { background-color: $red-main; }
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(18px);
+  }
+}
+.legend-group{
+  padding-left: 20px;
+}
+
+.legend-group-time{
+  padding-left: 0px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #444;
+}
+
+.legend-symbol {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  border-radius: 2px; /* ArcGIS suele enviar cuadrados */
+}
+
+.legend-text {
+  line-height: 1.2;
+}
+
+.sub-tabs-container {
+  display: flex;
+  gap: 12px;
+  padding: 5px;
+  background-color: #ffffff; /* Fondo limpio */
+  align-items: center;
+}
+
+.pill {
+  /* Reset de botón */
+  border: none;
+  outline: none;
+  cursor: pointer;
+  
+  /* Tipografía y Espaciado */
+  padding: 8px 16px;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 12px; /* Bordes redondeados tipo pill */
+  
+  /* Estado Inactivo (por defecto) */
+  background-color: transparent;
+  color: #2d3436; /* Un gris oscuro profesional */
+  transition: all 0.3s ease;
+}
+
+.pill:hover {
+  background-color: #f1f3f5; /* Efecto sutil al pasar el mouse */
+}
+
+/* Estado Activo (El estilo verde de tu imagen) */
+.pill.active {
+  background-color: #eaf6ed; /* Verde muy claro de fondo */
+  color: #27ae60;           /* Verde bosque para el texto */
+  font-weight: 600;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #4a4a4a;
+}
+
+/*.checkbox-item:last-child {
+  margin-bottom: 10px;
+}*/
+
+.big-checkbox {
+  transform: scale(1.5); /* 1.5 veces más grande */
+  margin-right: 10px;    /* Espacio para que no choque con el texto */
+  vertical-align: middle;
+}
+
+.custom-label {
+  cursor: pointer;
+}
+
+.gradient-bar {
+  height: 8px;
+  width: 100%;
+  border-radius: 4px;
+  background: linear-gradient(to right, #008000, #ffff00, #ff0000);
+  margin-top: 10px;
+}
+
+.labels-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.range-selectors {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 15px 0;
+  font-size: 14px;
+}
+
+select {
+  border: 1px solid #eee;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+//--
+.tabla-contenedor {
+  width: 100%;
+  border: 1px solid #e0e0e0; /* Borde exterior de la tabla */
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.tabla-areas {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Encabezado con fondo salmón claro */
+.tabla-areas thead th {
+  background-color: #FEF3F1; 
+  color: #E67E22; /* Color naranja oscuro del texto */
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Bordes verticales punteados */
+.col-area {
+  width: 40%;
+}
+
+.tabla-areas tbody td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.2s ease;
+}
+
+/* Efecto HOVER (al pasar el mouse) */
+.tabla-areas tbody tr:hover td {
+  background-color: #F8F9F9;
+  cursor: pointer;
+}
+
+/* Efecto SELECCIONADO (Verde como en tu imagen) */
+.tabla-areas tbody tr.selected .col-area {
+  background-color: #EAF6ED;
+  border-left: 4px solid #27AE60; /* Opcional: línea de acento */
+}
+
+/* Estilos de texto */
+.nombre-area {
+  font-weight: bold;
+  color: #2C3E50;
+  font-size: 12px;
+}
+
+.alertas-area {
+  font-size: 12px;
+  color: #7F8C8D;
+}
+
+.col-superficie {
+  text-align: center;
+  color: #2C3E50;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.col-kml {
+  text-align: center;
+}
+
+.btn-descarga {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1E8449; /* Verde oscuro */
+  font-size: 18px;
+}

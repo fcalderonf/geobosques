@@ -1,0 +1,21 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@esri/calcite-components/main.css";
+@import "@arcgis/map-components/main.css";
+@import "@flaticon/flaticon-uicons/css/all/all";
+
+// Ajustes generales para ocupar toda la pantalla
+html, body {
+    height: 100%;
+    margin: 0;
+    --bs-body-font-size: 0.8rem;
+}
+:root {
+  --calcite-color-text-3:#00883d !important;
+}
+
+:host ::ng-deep arcgis-zoom {
+  /* Forzamos al componente a comportarse como un contenedor flex */
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}

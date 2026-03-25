@@ -1,0 +1,169 @@
+<div class="layer-panel">
+  <!-- Pestañas Superiores -->
+  <header class="panel-tabs">
+    @for (tab of mapState.menuData(); track tab.id) {
+    <button class="tab-item" [class.active]="activeTabId === tab.id" (click)="onActiveTab(tab)">
+      <i [class]="tab.icon"></i>
+      <small>{{ tab.title }}</small>
+    </button>
+    }
+  </header>
+
+  <!-- Contenido de Capas -->
+  <div class="panel-content">
+    @if (activeTab) {
+    @if (activeTab.id === 'alertas') {
+    <!-- Contenido específico de Alertas Tempranas -->
+    <div class="sub-tabs-container">
+      <button (click)="activeSubTab = 'generales'" [class.active]="activeSubTab === 'generales'" class="pill">
+        Capas generales
+      </button>
+      <button (click)="activeSubTab = 'interes'" [class.active]="activeSubTab === 'interes'" class="pill">
+        Mis áreas de interés
+      </button>
+    </div>
+    }
+    @for (service of activeTab.services; track service.title) {
+    @switch (activeTab.id) {
+    @case ('alertas') {
+    @if(activeSubTab == 'generales'){
+    <h3 class="section-title">
+      <span class="dot"></span> {{ service.title }}
+      <button class="btn-stats" (click)="showStats(service)">📊</button>
+    </h3>
+    <ul class="layer-list">
+      @for (layer of service.subservices; track layer.id) {
+      <li class="layer-item">
+        <label class="switch">
+          <input type="checkbox" [checked]="layer.visible" (change)="onToggle(layer, $event)">
+          <span class="slider" [style.background-color]="layer.color"></span>
+        </label>
+        <span class="layer-label">{{ layer.title }}</span>
+      </li>
+      @if (mapState.activeLegends()[layer.id] && layer.legend) {
+      <div class="legend-container">
+        <!-- Iteramos sobre las leyendas activas en el servicio -->
+        @for (layerEntry of mapState.activeLegends() | keyvalue; track layerEntry.key) {
+        <div class="legend-group">
+          @for (item of layerEntry.value; track item.label) {
+          @if (layerEntry.key==layer.id){
+          <div class="legend-item">
+            <!-- Usamos la imagen que viene de ArcGIS -->
+            <img [src]="'data:' + item.contentType + ';base64,' + item.imageData" class="legend-symbol" />
+            <span class="legend-text">{{ item.label }}</span>
+          </div>
+          }
+          }
+        </div>
+        }
+      </div>
+      }
+      @if (layer.id=='alerta-2026') {
+      <div class="legend-container">
+        <div class="legend-group">
+          @for (slayer of layer.services; track slayer.id) {
+          <div class="checkbox-item">
+            <label class="custom-label">
+              <input type="checkbox" [style.accent-color]="slayer.color" [(ngModel)]="slayer.visible"
+                class="big-checkbox" (change)="onToggle(slayer, $event)">
+              {{ slayer.title }}
+            </label>
+          </div>
+          }
+        </div>
+      </div>
+      }
+      @if (layer.id=='alerta-concentracion') {
+      <div class="legend-container">
+        <div class="legend-group-time">
+          <div class="intensity-panel">
+            <div class="gradient-bar"></div>
+            <div class="labels-row">
+              <span>Baja</span>
+              <span>Alta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      }
+      @if (layer.id=='alerta-caminos' && activeSlider) {
+      <arcgis-time-slider #mySlider class="arcgis-sidebar" (view)="this.mapState.viewInstance()" slot="bottom-right"
+        layout="auto" mode="cumulative-from-start" time-visible loop>
+      </arcgis-time-slider>
+      }
+      }
+    </ul>
+    }
+    }
+    @default {
+    <h3 class="section-title">
+      <span class="dot"></span> {{ service.title }}
+      <button class="btn-stats" (click)="showStats(service)">📊</button>
+    </h3>
+    <ul class="layer-list">
+      @for (layer of service.subservices; track layer.id) {
+      <li class="layer-item">
+        <label class="switch">
+          <input type="checkbox" [checked]="layer.visible" (change)="onToggle(layer, $event)">
+          <span class="slider" [style.background-color]="layer.color"></span>
+        </label>
+        <span class="layer-label">{{ layer.title }}</span>
+      </li>
+      @if (mapState.activeLegends()[layer.id] && layer.legend) {
+      <div class="legend-container">
+        <!-- Iteramos sobre las leyendas activas en el servicio -->
+        @for (layerEntry of mapState.activeLegends() | keyvalue; track layerEntry.key) {
+        <div class="legend-group">
+          @for (item of layerEntry.value; track item.label) {
+          @if (layerEntry.key==layer.id){
+          <div class="legend-item">
+            <!-- Usamos la imagen que viene de ArcGIS -->
+            <img [src]="'data:' + item.contentType + ';base64,' + item.imageData" class="legend-symbol" />
+            <span class="legend-text">{{ item.label }}</span>
+          </div>
+          }
+          }
+        </div>
+        }
+      </div>
+      }
+      }
+    </ul>
+    }
+    }
+    }
+    @if(activeSubTab == 'interes'){
+    <div class="tabla-contenedor">
+      <table class="tabla-areas">
+        <thead>
+          <tr>
+            <th class="col-area">Área</th>
+            <th class="col-superficie">Superficie aprox.</th>
+            <th class="col-kml">Kml</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (area of this.mapState.areasDeInteres(); track area.id) {
+          <tr (click)="hacerZoomAArea(area)" [class.selected]="idSeleccionado() === area.id">
+            <td class="col-area">
+              <div class="nombre-area">{{ area.nombre }}</div>
+              <div class="alertas-area">{{ area.alertas | number }} alertas</div>
+            </td>
+            <td class="col-superficie">
+              {{ area.superficie | number }} ha
+            </td>
+            <td class="col-kml">
+              <button class="btn-descarga" (click)="$event.stopPropagation(); descargarKml($event, area)">
+                <i class="fi fi-ss-download"></i> <!-- Icono relleno para que resalte -->
+              </button>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+    } @else {
+    <p>No hay capas disponibles para esta sección.</p>
+    }
+  </div>

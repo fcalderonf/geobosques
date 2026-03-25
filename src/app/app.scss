@@ -1,0 +1,9 @@
+.app-wrapper {
+  display: grid;
+  // Fila 1: 40px (Header), Fila 2: Resto del alto (1fr)
+  grid-template-rows: 50px minmax(0, 1fr); /* minmax(0, 1fr) es el truco para Grid */
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: "Open Sans Condensed", sans-serif !important;
+}

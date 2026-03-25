@@ -1,0 +1,36 @@
+<div class="layout" [class.collapsed]="isCollapsed">
+    <aside class="sidebar" [class.collapsed]="isCollapsed">
+        <!-- Botón con icono SVG -->
+        <button class="toggle-btn" (click)="isCollapsed = !isCollapsed">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" class="icon" [class.rotate]="isCollapsed">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <nav class="sidebar-content" *ngIf="!isCollapsed">
+            <app-layer-control></app-layer-control>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div id="viewDiv">
+            <arcgis-map>
+                <arcgis-home slot="top-right" visual-scale="m"></arcgis-home>
+                <arcgis-zoom slot="top-right" layout="vertical" visual-scale="m"></arcgis-zoom>
+                <arcgis-locate slot="top-right" scale="5000" visual-scale="m"></arcgis-locate>
+                <arcgis-expand slot="top-right" mode="floating" visual-scale="m">
+                    <arcgis-basemap-gallery></arcgis-basemap-gallery>
+                </arcgis-expand>
+                <arcgis-expand slot="top-right" mode="floating" visual-scale="m">
+                    <arcgis-print allowed-formats="all" allowed-layouts="all">
+                        <calcite-button slot="browse-template-button">
+                            Browse Templates
+                        </calcite-button>
+                    </arcgis-print>
+                </arcgis-expand>
+                <arcgis-basemap-toggle slot="bottom-left"></arcgis-basemap-toggle>
+            </arcgis-map>
+        </div>
+    </main>
+</div>
